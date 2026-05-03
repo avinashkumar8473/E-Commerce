@@ -1,48 +1,79 @@
-import React, { createContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { createContext, useEffect, useState } from 'react';
 
 export const CartContext = createContext();
 
-const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/cart` : '/api/cart';
+const CART_STORAGE_KEY = 'ecommerce-cart';
+
+const readStoredCart = () => {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+
+  try {
+    const storedCart = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!storedCart) {
+      return [];
+    }
+
+    const parsedCart = JSON.parse(storedCart);
+    return Array.isArray(parsedCart) ? parsedCart : [];
+  } catch (error) {
+    console.error('Error reading cart from storage:', error);
+    return [];
+  }
+};
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const fetchCart = async () => {
+  useEffect(() => {
     try {
-      const response = await axios.get(API_URL);
-      setCartItems(response.data);
+      setCartItems(readStoredCart());
       setError(false);
     } catch (err) {
-      console.error('Error fetching cart:', err);
+      console.error('Error initializing cart:', err);
       setError(true);
     } finally {
       setIsLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchCart();
   }, []);
 
-  const addToCart = async (product) => {
-    try {
-      await axios.post(API_URL, product);
-      await fetchCart();
-    } catch (error) {
-      console.error('Error adding to cart:', error);
+  useEffect(() => {
+    if (typeof window === 'undefined' || isLoading) {
+      return;
     }
+
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+      setError(false);
+    } catch (err) {
+      console.error('Error saving cart:', err);
+      setError(true);
+    }
+  }, [cartItems, isLoading]);
+
+  const addToCart = (product) => {
+    setCartItems((currentItems) => {
+      const existingItem = currentItems.find((item) => item.productId === product.productId);
+
+      if (existingItem) {
+        return currentItems.map((item) =>
+          item.productId === product.productId
+            ? { ...item, quantity: item.quantity + (product.quantity || 1) }
+            : item
+        );
+      }
+
+      return [...currentItems, { ...product, quantity: product.quantity || 1 }];
+    });
   };
 
-  const removeFromCart = async (productId) => {
-    try {
-      await axios.delete(`${API_URL}/${productId}`);
-      await fetchCart();
-    } catch (error) {
-      console.error('Error removing from cart:', error);
-    }
+  const removeFromCart = (productId) => {
+    setCartItems((currentItems) =>
+      currentItems.filter((item) => String(item.productId) !== String(productId))
+    );
   };
 
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
