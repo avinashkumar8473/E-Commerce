@@ -3,7 +3,7 @@ import axios from 'axios';
 
 export const CartContext = createContext();
 
-const API_URL = 'http://localhost:5000/api/cart';
+const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/cart` : '/api/cart';
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
