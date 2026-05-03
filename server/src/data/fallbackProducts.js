@@ -1,0 +1,68 @@
+const fallbackProducts = [
+  {
+    id: 1,
+    title: 'Classic Cotton Tee',
+    price: 24.99,
+    description: 'Soft everyday t-shirt made from breathable cotton with a relaxed fit.',
+    category: "men's clothing",
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 2,
+    title: 'Denim Utility Jacket',
+    price: 69.5,
+    description: 'Layer-friendly denim jacket with clean stitching and durable hardware.',
+    category: "women's clothing",
+    image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 3,
+    title: 'Minimal Leather Watch',
+    price: 119.0,
+    description: 'Modern analog watch with a slim leather strap and brushed metal case.',
+    category: 'electronics',
+    image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 4,
+    title: 'Wireless Studio Headphones',
+    price: 149.99,
+    description: 'Over-ear headphones with balanced sound, long battery life, and soft cushions.',
+    category: 'electronics',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 5,
+    title: 'Sterling Silver Ring',
+    price: 39.0,
+    description: 'Polished silver ring with a clean silhouette that works for daily wear.',
+    category: 'jewelery',
+    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 6,
+    title: 'Pearl Accent Necklace',
+    price: 58.75,
+    description: 'Delicate necklace with a pearl accent and an adjustable clasp.',
+    category: 'jewelery',
+    image: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 7,
+    title: 'Canvas Everyday Backpack',
+    price: 54.25,
+    description: 'Spacious backpack with padded straps, inside pockets, and a laptop sleeve.',
+    category: "men's clothing",
+    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: 8,
+    title: 'Textured Knit Sweater',
+    price: 47.5,
+    description: 'Comfortable knit sweater with ribbed cuffs and a soft midweight feel.',
+    category: "women's clothing",
+    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80',
+  },
+];
+
+module.exports = fallbackProducts;
